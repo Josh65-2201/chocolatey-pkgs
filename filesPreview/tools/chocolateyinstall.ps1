@@ -8,10 +8,10 @@ if (($WindowsVersion.Major -ne '10') -and ($WindowsVersion.Build -lt '19041')) {
   Throw 'This Package requires at least Windows 10 Build 19041 or newer.'
 }
 
-$AppInstaller = Get-ChildItem -Path $toolsDir -Recurse -Filter "*.appinstaller"
+$AppInstaller = Get-ChildItem -Path $toolsDir -Recurse -Filter "*.msixbundle"
 
 if ($AppInstaller) {
   Add-AppxPackage -AppInstallerFile $AppInstaller.FullName
 } else {
-  Throw 'Unable to locate appinstaller. Please notify the maintainer.'
+  Throw 'Unable to locate msixbundle. Please notify the maintainer.'
 }
