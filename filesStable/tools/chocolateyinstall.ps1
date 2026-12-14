@@ -11,7 +11,7 @@ if (($WindowsVersion.Major -ne '10') -and ($WindowsVersion.Build -lt '19041')) {
 $AppInstaller = Get-ChildItem -Path $toolsDir -Recurse -Filter "*.msixbundle"
 
 if ($AppInstaller) {
-  Add-AppxPackage -AppInstallerFile $AppInstaller.FullName
+  Add-AppxPackage -Path $AppInstaller.FullName
 } else {
   Throw 'Unable to locate msixbundle. Please notify the maintainer.'
 }
